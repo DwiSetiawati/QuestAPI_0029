@@ -19,3 +19,38 @@ sealed interface StatusUiSiswa {
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
+
+class HomeViewModel(
+    private val repositoryDataSiswa: RepositoryDataSiswa
+) : ViewModel() {
+
+    var listSiswa: StatusUiSiswa by mutableStateOf(
+        StatusUiSiswa.Loading
+    )
+        private set
+
+    init {
+        loadSiswa()
+    }
+
+    fun loadSiswa() {
+        viewModelScope.launch {
+            listSiswa = StatusUiSiswa.Loading
+
+            listSiswa = try {
+                StatusUiSiswa.Success(
+                    siswa = repositoryDataSiswa.getDataSiswa()
+                )
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(
+                    "API_SISWA",
+                    "Gagal mengambil data siswa",
+                    e
+                )
+                StatusUiSiswa.Error
+            }
+        }
+    }
+}
