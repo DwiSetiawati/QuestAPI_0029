@@ -8,9 +8,9 @@ Aplikasi Android berbasis **Jetpack Compose** untuk menampilkan dan menambahkan 
 
 ## Tampilan Aplikasi
 
-| Halaman Utama (Daftar Siswa) | Halaman Tambah Data Siswa |
-| :---: | :---: |
-| <img width="250" alt="Halaman Utama" src="https://github.com/user-attachments/assets/aa0f0e75-81b9-4f25-8370-9617eea2658a" /> | <img width="250" alt="Halaman Tambah Siswa" src="https://github.com/user-attachments/assets/7cee0033-0f6f-4161-a572-ed2632555c3a" /> |
+| Halaman Utama (Daftar Siswa) | Halaman Tambah Data Siswa | Hasil Penambahan Data |
+| :---: | :---: | :---: |
+| <img width="240" alt="Halaman Utama" src="https://github.com/user-attachments/assets/6ae9337d-83fd-4b35-9a27-2bcb9f72fb07" /> | <img width="240" alt="Halaman Tambah Siswa" src="https://github.com/user-attachments/assets/8de6e9e2-931b-440a-9d96-e5b331242547" /> | <img width="240" alt="Hasil Penambahan Data" src="https://github.com/user-attachments/assets/ae627a40-ac06-4142-a83f-a15827d1fd6b" /> |
 
 ## Tech Stack & Arsitektur
 - **Bahasa**: Kotlin
@@ -22,9 +22,30 @@ Aplikasi Android berbasis **Jetpack Compose** untuk menampilkan dan menambahkan 
 ## Struktur Package
 ```text
 com.example.act9
-├── apiservice        # Definisi endpoint REST API (GET & POST)
-├── modeldata         # Data class model dengan anotasi @Serializable
-├── repositori        # Abstraksi repository & konfigurasi container Retrofit
+├── apiservice
+│   └── ServiceApiSiswa.kt        # Definisi endpoint REST API (GET & POST)
+├── modeldata
+│   └── DataSiswa.kt              # Data class model dengan anotasi @Serializable
+├── repositori
+│   ├── ContainerApp.kt           # Konfigurasi Retrofit & Dependency Injection
+│   └── RepositoryDataSiswa.kt    # Abstraksi & implementasi repository jaringan
+├── ui.theme
+│   ├── Color.kt
+│   ├── Theme.kt
+│   └── Type.kt
 ├── uicontroller
-│   └── route         # Definisi rute & host navigasi Compose
-└── view              # Komponen UI (HomeScreen, EntrySiswaScreen, TopAppBar) & ViewModel
+│   ├── route
+│   │   ├── DestinasiEntry.kt
+│   │   ├── DestinasiHome.kt
+│   │   └── DestinasiNavigasi.kt
+│   └── PetaNavigasi.kt           # Host navigasi & pengaturan rute Compose
+├── view
+│   ├── HalamanEntry.kt           # UI form tambah data siswa
+│   ├── HalamanHome.kt            # UI halaman utama daftar siswa
+│   └── SiswaTopAppBar.kt         # Komponen TopAppBar aplikasi
+├── viewmodel
+│   ├── EntryViewModel.kt         # Manajemen state & validasi form entry
+│   ├── HomeViewModel.kt          # Manajemen state pemuatan data siswa
+│   └── PenyediaViewModel.kt      # Factory inisialisasi ViewModel
+└── MainActivity.kt               # Entry point utama aplikasi
+```[cite: 1]
