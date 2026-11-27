@@ -11,6 +11,13 @@ import com.example.act9.uicontroller.route.DestinasiHome
 import com.example.act9.view.EntrySiswaScreen
 import com.example.act9.view.HomeScreen
 
+@Composable
+fun DataSiswaApp(
+    navController: NavHostController = rememberNavController(),
+    modifier: Modifier
+) {
+    HostNavigasi(navController = navController)
+}
 
 @Composable
 fun HostNavigasi(
