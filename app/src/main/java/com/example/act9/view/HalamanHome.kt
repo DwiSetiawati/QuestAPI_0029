@@ -1,5 +1,6 @@
 package com.example.act9.view
 
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -43,6 +44,7 @@ import com.example.act9.viewmodel.StatusUiSiswa
 @Composable
 fun HomeScreen(
     navigateToItemEntry: () -> Unit,
+    navigateToItemUpdate: (Int) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = viewModel(
         factory = PenyediaViewModel.Factory
@@ -81,6 +83,7 @@ fun HomeScreen(
     ) { innerPadding ->
         HomeBody(
             statusUiSiswa = viewModel.listSiswa,
+            onSiswaClick = navigateToItemUpdate,
             retryAction = viewModel::loadSiswa,
             modifier = Modifier
                 .padding(innerPadding)
@@ -92,6 +95,7 @@ fun HomeScreen(
 @Composable
 fun HomeBody(
     statusUiSiswa: StatusUiSiswa,
+    onSiswaClick: (Int) -> Unit,
     retryAction: () -> Unit,
     modifier: Modifier = Modifier
 ) {
@@ -103,7 +107,8 @@ fun HomeBody(
             is StatusUiSiswa.Loading -> LoadingScreen()
 
             is StatusUiSiswa.Success -> DaftarSiswa(
-                itemSiswa = statusUiSiswa.siswa
+                itemSiswa = statusUiSiswa.siswa,
+                onSiswaClick = { onSiswaClick(it.id) }
             )
 
             is StatusUiSiswa.Error -> ErrorScreen(
@@ -150,6 +155,7 @@ fun ErrorScreen(
 @Composable
 fun DaftarSiswa(
     itemSiswa: List<DataSiswa>,
+    onSiswaClick: (DataSiswa) -> Unit,
     modifier: Modifier = Modifier
 ) {
     LazyColumn(modifier = modifier) {
@@ -159,9 +165,9 @@ fun DaftarSiswa(
         ) { person ->
             ItemSiswa(
                 siswa = person,
-                modifier = Modifier.padding(
-                    dimensionResource(R.dimen.padding_small)
-                )
+                modifier = Modifier
+                    .padding(dimensionResource(R.dimen.padding_small))
+                    .clickable { onSiswaClick(person) }
             )
         }
     }
